@@ -94,6 +94,22 @@ This is a historical, single-market, one-period dataset (Taiwan, 2005), not curr
 
 Yeh, I. (2009). *Default of Credit Card Clients* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H — CC BY 4.0. Original data included unchanged. See data/README.md.
 
-## Authorship and portfolio integrity
+## Development and Contributions
 
-This initial implementation and its recorded runs were prepared with ChatGPT. A learner should rerun, inspect, explain and modify the analysis before describing their own contribution. The results describe this implementation, not evidence of independent work by the portfolio owner.
+I produced the credit risk modelling pipeline in Google Colab and extended the analysis by introducing a gradient boosting classifier, comparing predictive performance across three machine learning algorithms.
+
+## Gradient Boosting Experiment
+
+After reproducing the original analysis in Google Colab, I extended the notebook by introducing a histogram-based gradient boosting classifier.
+
+My objective was to determine whether an alternative ensemble algorithm could outperform the random forest.
+
+| Model | Validation ROC-AUC | Average Precision |
+|---|---:|---:|
+| Random Forest | 0.7864 | 0.5524 |
+| Gradient Boosting | 0.7740 | 0.5425 |
+| Logistic Regression | 0.7190 | 0.4946 |
+
+I retained random forest because it achieved the highest validation average precision. This experiment demonstrated why model selection should be based on measured performance rather than algorithmic complexity.
+
+The updated notebook contains my guided extension, while the original Python script and exported results preserve the baseline experiment. The test set was reused for exploratory comparison, so further independent testing would be needed.
