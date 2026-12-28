@@ -1,0 +1,19 @@
+{
+  "source": "Yeh, I. (2009), UCI Default of Credit Card Clients, DOI 10.24432/C55S3H",
+  "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "rows": 30000,
+  "features_used": 19,
+  "defaults": 6636,
+  "train": 18000,
+  "validation": 6000,
+  "test": 6000,
+  "seed": 42,
+  "selected_model": "Random forest",
+  "selection_metric": "validation average precision",
+  "selected_threshold": 0.15,
+  "cost_ratio": "5 missed defaults : 1 false alert",
+  "python": "3.12.16",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0"
+}

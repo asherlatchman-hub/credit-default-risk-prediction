@@ -1,0 +1,65 @@
+Shape: (30000, 25)
+Target counts: {0: 23364, 1: 6636}
+Missing cells: 0
+Duplicate IDs: 0
+Data SHA256: 30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933
+Repayment-status codes: [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+Predictors: 19
+Split sizes: 18000 6000 6000
+Training default rate: 0.2212
+Fitted: Dummy baseline
+Fitted: Logistic regression
+Fitted: Random forest
+Validation results at threshold 0.5:
+                     threshold  accuracy  precision  recall      f1  roc_auc  average_precision   brier      tn     fp      fn     tp  illustrative_cost
+Dummy baseline             0.5    0.7788     0.0000  0.0000  0.0000   0.5000             0.2212  0.1723  4673.0    0.0  1327.0    0.0             6635.0
+Logistic regression        0.5    0.8123     0.7248  0.2442  0.3653   0.7190             0.4946  0.1464  4550.0  123.0  1003.0  324.0             5138.0
+Random forest              0.5    0.8200     0.6830  0.3474  0.4605   0.7864             0.5524  0.1341  4459.0  214.0   866.0  461.0             4544.0
+Selected by validation average precision: Random forest
+Validation-derived thresholds: {'Dummy baseline': 0.22, 'Logistic regression': 0.23, 'Random forest': 0.15}
+              model          policy  threshold  accuracy  precision  recall     f1  roc_auc  average_precision  brier   tn   fp   fn   tp  illustrative_cost
+     Dummy baseline    default_0.50       0.50    0.7788     0.0000  0.0000 0.0000   0.5000             0.2212 0.1723 4673    0 1327    0               6635
+     Dummy baseline validation_cost       0.22    0.2212     0.2212  1.0000 0.3622   0.5000             0.2212 0.1723    0 4673    0 1327               4673
+Logistic regression    default_0.50       0.50    0.8105     0.6979  0.2524 0.3708   0.7080             0.4934 0.1468 4528  145  992  335               5105
+Logistic regression validation_cost       0.23    0.7115     0.3983  0.5961 0.4775   0.7080             0.4934 0.1468 3478 1195  536  791               3875
+      Random forest    default_0.50       0.50    0.8173     0.6648  0.3512 0.4596   0.7765             0.5522 0.1352 4438  235  861  466               4540
+      Random forest validation_cost       0.15    0.6342     0.3510  0.7702 0.4822   0.7765             0.5522 0.1352 2783 1890  305 1022               3415
+Top 10 validation permutation importances:
+  feature  mean_ap_drop      sd
+    PAY_0       0.18555 0.00501
+    PAY_2       0.02085 0.00071
+LIMIT_BAL       0.01040 0.00100
+    PAY_4       0.00749 0.00048
+ PAY_AMT1       0.00693 0.00191
+    PAY_3       0.00654 0.00130
+BILL_AMT1       0.00648 0.00091
+    PAY_5       0.00516 0.00070
+    PAY_6       0.00495 0.00209
+ PAY_AMT3       0.00322 0.00170
+grouping               group    n  actual_defaults  default_rate  review_rate  recall  false_positive_rate
+sex_code Female (UCI code 2) 3598              766        0.2129       0.4780  0.7611               0.4015
+sex_code   Male (UCI code 1) 2402              561        0.2336       0.4963  0.7825               0.4090
+age_band            Under 30 1912              427        0.2233       0.5141  0.7939               0.4337
+age_band               30–39 2198              453        0.2061       0.4568  0.7638               0.3771
+age_band               40–49 1341              312        0.2327       0.4750  0.7436               0.3936
+age_band               50–59  473              112        0.2368       0.5201  0.7857               0.4377
+age_band                 60+   76               23        0.3026       0.5526  0.7391               0.4717
+{
+  "source": "Yeh, I. (2009), UCI Default of Credit Card Clients, DOI 10.24432/C55S3H",
+  "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "rows": 30000,
+  "features_used": 19,
+  "defaults": 6636,
+  "train": 18000,
+  "validation": 6000,
+  "test": 6000,
+  "seed": 42,
+  "selected_model": "Random forest",
+  "selection_metric": "validation average precision",
+  "selected_threshold": 0.15,
+  "cost_ratio": "5 missed defaults : 1 false alert",
+  "python": "3.12.16",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0"
+}

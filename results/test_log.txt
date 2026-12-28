@@ -1,0 +1,9 @@
+test_metrics (test_outputs.OutputTests.test_metrics) ... ok
+test_notebook (test_outputs.OutputTests.test_notebook) ... ok
+test_provenance (test_outputs.OutputTests.test_provenance) ... ok
+test_selection (test_outputs.OutputTests.test_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.019s
+
+OK
